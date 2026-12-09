@@ -86,3 +86,26 @@ test('quickPicks offers only values the server has, in a fixed order', () => {
   )
   assert.deepStrictEqual(quickPicks([]), [])
 })
+
+test('quickPicks takes the first path of each pick the server has', () => {
+  const picks = quickPicks([
+    'environment.depth.belowSurface',
+    'environment.depth.belowKeel',
+    'navigation.headingMagnetic',
+    'environment.wind.angleTrueGround'
+  ])
+  assert.deepStrictEqual(
+    picks.map((q) => [q.label, q.path]),
+    [
+      ['HDG', 'navigation.headingMagnetic'],
+      ['Depth', 'environment.depth.belowKeel'],
+      ['TWA', 'environment.wind.angleTrueGround']
+    ]
+  )
+  assert.deepStrictEqual(
+    quickPicks(['navigation.headingTrue', 'navigation.headingMagnetic']).map(
+      (q) => q.path
+    ),
+    ['navigation.headingTrue']
+  )
+})

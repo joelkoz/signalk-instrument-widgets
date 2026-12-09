@@ -84,25 +84,58 @@ export function stepValue(value, step, direction) {
   return Number((next * step).toFixed(decimals))
 }
 
-/** Values people put on an instrument most, with the abbreviation instruments use. */
+/**
+ * Values people put on an instrument most, with the abbreviation instruments
+ * use. Each lists the paths that carry that value, best first: boats publish
+ * different ones (a keelboat's depth below the keel, a fluxgate compass's
+ * magnetic heading), and the first one the server has is offered.
+ */
 export const QUICK_PICKS = [
-  { path: 'navigation.speedOverGround', label: 'SOG', title: 'Speed over ground' },
-  { path: 'navigation.speedThroughWater', label: 'STW', title: 'Speed through water' },
-  { path: 'navigation.courseOverGroundTrue', label: 'COG', title: 'Course over ground' },
-  { path: 'navigation.headingTrue', label: 'HDG', title: 'Heading' },
-  { path: 'environment.depth.belowTransducer', label: 'Depth', title: 'Depth' },
-  { path: 'environment.wind.speedApparent', label: 'AWS', title: 'Apparent wind speed' },
-  { path: 'environment.wind.angleApparent', label: 'AWA', title: 'Apparent wind angle' },
-  { path: 'environment.wind.speedTrue', label: 'TWS', title: 'True wind speed' },
-  { path: 'environment.wind.angleTrueWater', label: 'TWA', title: 'True wind angle' },
-  { path: 'environment.wind.directionTrue', label: 'TWD', title: 'True wind direction' },
-  { path: 'environment.outside.pressure', label: 'Baro', title: 'Air pressure' },
-  { path: 'environment.outside.temperature', label: 'Air', title: 'Air temperature' },
-  { path: 'environment.water.temperature', label: 'Water', title: 'Water temperature' }
+  { paths: ['navigation.speedOverGround'], label: 'SOG', title: 'Speed over ground' },
+  { paths: ['navigation.speedThroughWater'], label: 'STW', title: 'Speed through water' },
+  {
+    paths: ['navigation.courseOverGroundTrue', 'navigation.courseOverGroundMagnetic'],
+    label: 'COG',
+    title: 'Course over ground'
+  },
+  {
+    paths: ['navigation.headingTrue', 'navigation.headingMagnetic'],
+    label: 'HDG',
+    title: 'Heading'
+  },
+  {
+    paths: [
+      'environment.depth.belowKeel',
+      'environment.depth.belowTransducer',
+      'environment.depth.belowSurface'
+    ],
+    label: 'Depth',
+    title: 'Depth'
+  },
+  { paths: ['environment.wind.speedApparent'], label: 'AWS', title: 'Apparent wind speed' },
+  { paths: ['environment.wind.angleApparent'], label: 'AWA', title: 'Apparent wind angle' },
+  { paths: ['environment.wind.speedTrue'], label: 'TWS', title: 'True wind speed' },
+  {
+    paths: ['environment.wind.angleTrueWater', 'environment.wind.angleTrueGround'],
+    label: 'TWA',
+    title: 'True wind angle'
+  },
+  { paths: ['environment.wind.directionTrue'], label: 'TWD', title: 'True wind direction' },
+  { paths: ['environment.outside.pressure'], label: 'Baro', title: 'Air pressure' },
+  { paths: ['environment.outside.temperature'], label: 'Air', title: 'Air temperature' },
+  { paths: ['environment.water.temperature'], label: 'Water', title: 'Water temperature' }
 ]
 
-/** The quick picks this server actually has a value for, in their fixed order. */
+/**
+ * The quick picks this server has a value for, in their fixed order, each
+ * with `path` set to the first of its paths the server has.
+ */
 export function quickPicks(paths) {
   const present = new Set(paths)
-  return QUICK_PICKS.filter((q) => present.has(q.path))
+  const picks = []
+  for (const { paths: candidates, label, title } of QUICK_PICKS) {
+    const path = candidates.find((candidate) => present.has(candidate))
+    if (path) picks.push({ path, label, title })
+  }
+  return picks
 }
