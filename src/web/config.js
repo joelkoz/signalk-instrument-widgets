@@ -5,7 +5,8 @@
 //
 // The panel is built for a touchscreen at the helm: the path is chosen by
 // tapping through its groups, units are buttons and numbers have +/- steppers,
-// so nothing but the optional labels needs a keyboard.
+// so nothing but the optional labels needs a keyboard. Minimum and maximum can
+// also be typed, for wide ranges (0-3000 rpm) and for desktop users.
 
 import { connectExtension } from 'signalk-plotterext-bus/extension'
 import { CONVERSIONS, USE_DEFAULT, formatValue } from './common.js'
@@ -17,7 +18,8 @@ import {
   crumbs,
   niceStep,
   stepValue,
-  quickPicks
+  quickPicks,
+  parseTypedNumber
 } from './picker.mjs'
 
 const NUMERIC = 'numeric'
@@ -200,11 +202,11 @@ async function main() {
       </label>`
     )
     .join('')
-  const stepperRow = (id, title) => `
+  const stepperRow = (id, title, typed = false) => `
     <div class="row"><span>${title}</span>
       <div class="stepper" data-field="${id}">
         <button type="button" class="step" data-dir="-1" aria-label="Decrease ${title}">−</button>
-        <output id="${id}"></output>
+        ${typed ? `<input id="${id}" class="value" inputmode="decimal" autocomplete="off" aria-label="${title}">` : `<output id="${id}"></output>`}
         <button type="button" class="step" data-dir="1" aria-label="Increase ${title}">+</button>
       </div>
     </div>`
@@ -224,7 +226,7 @@ async function main() {
     <section class="settings">
       ${textRows}
       ${has('convert') ? '<div class="field-title">Units</div><div class="choices" id="convert"></div>' : ''}
-      ${has('min') ? stepperRow('min', 'Minimum') + stepperRow('max', 'Maximum') : ''}
+      ${has('min') ? stepperRow('min', 'Minimum', true) + stepperRow('max', 'Maximum', true) : ''}
       ${has('decimals') ? stepperRow('decimals', 'Decimals') : ''}
     </section>
     <p class="status" id="status"></p>
@@ -304,9 +306,19 @@ async function main() {
   }
 
   function renderSteppers() {
-    for (const id of ['min', 'max', 'decimals']) {
-      if (has(id)) byId(id).textContent = String(draft[id])
+    for (const id of ['min', 'max']) {
+      if (has(id)) byId(id).value = String(draft[id])
     }
+    if (has('decimals')) byId('decimals').textContent = String(draft.decimals)
+    checkRange()
+  }
+
+  /** A typed range can be the wrong way round; it is not saved like that. */
+  function checkRange() {
+    if (!has('min')) return
+    const valid = draft.min < draft.max
+    byId('save').disabled = !valid
+    byId('status').textContent = valid ? '' : 'Minimum must be below maximum.'
   }
 
   function browse(prefix) {
@@ -388,6 +400,18 @@ async function main() {
       draft.convert = choice.dataset.convert
       renderUnits()
     })
+  }
+  for (const id of ['min', 'max']) {
+    if (!has(id)) continue
+    const field = byId(id)
+    field.addEventListener('input', () => {
+      const value = parseTypedNumber(field.value)
+      if (value === null) return
+      draft[id] = value
+      checkRange()
+    })
+    // Leaving the field shows the value in use, dropping anything unreadable.
+    field.addEventListener('change', renderSteppers)
   }
   for (const stepper of document.querySelectorAll('.stepper')) {
     for (const button of stepper.querySelectorAll('.step')) {

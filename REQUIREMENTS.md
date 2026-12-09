@@ -92,7 +92,9 @@ Per widget:
   - Units are a row of buttons; minimum, maximum and decimals are +/-
     steppers (repeating while held). Min/max step by a round value (1, 2 or 5
     times a power of ten) that crosses the current range in about twenty
-    taps, and min always stays below max.
+    taps. Minimum and maximum can also be typed (decimal keyboard, a decimal
+    comma is accepted); a range typed the wrong way round cannot be saved
+    until it is put right.
   - Tap targets are at least 44px high, and Save/Cancel stay visible at the
     bottom while the panel scrolls.
 - Path candidates come from the server's full data tree

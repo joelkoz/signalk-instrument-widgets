@@ -21,7 +21,7 @@ units, and set the range and labels. Setup is made for a touchscreen: tap a
 quick pick such as SOG, STW, COG or depth (it fills in the label too), or tap
 through the groups to any other value (each value shows its current
 reading, so you can tell the tanks or batteries apart), tap a unit, and use
-the + and − buttons for the range. Only the labels need a keyboard, and the
+the + and − buttons for the range, or tap the number to type it. Only the labels need a keyboard, and the
 path if its sensor has not reported yet: type it under the list. Each widget
 keeps its own settings, so you can place two gauges showing two different
 values side by side.

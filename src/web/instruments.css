@@ -357,7 +357,9 @@ body.panel button.step {
   font-size: 22px;
   touch-action: manipulation;
 }
-body.panel .stepper output {
+body.panel .stepper output,
+body.panel .stepper input.value {
+  flex: 0 0 96px;
   min-width: 72px;
   text-align: center;
   font-size: 17px;

@@ -9,7 +9,8 @@ import {
   crumbs,
   niceStep,
   stepValue,
-  quickPicks
+  quickPicks,
+  parseTypedNumber
 } from '../src/web/picker.mjs'
 
 const PATHS = [
@@ -108,4 +109,16 @@ test('quickPicks takes the first path of each pick the server has', () => {
     ),
     ['navigation.headingTrue']
   )
+})
+
+test('parseTypedNumber reads typed range values', () => {
+  assert.strictEqual(parseTypedNumber('3000'), 3000)
+  assert.strictEqual(parseTypedNumber(' 950 '), 950)
+  assert.strictEqual(parseTypedNumber('-12.5'), -12.5)
+  assert.strictEqual(parseTypedNumber('1,5'), 1.5)
+  assert.strictEqual(parseTypedNumber('.5'), 0.5)
+  assert.strictEqual(parseTypedNumber(''), null)
+  assert.strictEqual(parseTypedNumber('abc'), null)
+  assert.strictEqual(parseTypedNumber('1e3'), null)
+  assert.strictEqual(parseTypedNumber('-'), null)
 })

@@ -85,6 +85,16 @@ export function stepValue(value, step, direction) {
 }
 
 /**
+ * A number typed into a range field, or null when it is not one. A decimal
+ * comma is accepted, since many touch keyboards offer only that.
+ */
+export function parseTypedNumber(text) {
+  const trimmed = String(text).trim().replace(',', '.')
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(trimmed)) return null
+  return Number(trimmed)
+}
+
+/**
  * Values people put on an instrument most, with the abbreviation instruments
  * use. Each lists the paths that carry that value, best first: boats publish
  * different ones (a keelboat's depth below the keel, a fluxgate compass's
