@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0]
+
+### Added
+- The configuration panel is built for touchscreens. Quick picks (SOG, STW,
+  COG, HDG, depth, wind, air pressure, temperatures) set a widget up with one
+  tap and fill in its empty labels. Each uses the best matching path your
+  server has, such as depth below the keel, then the transducer, then the
+  surface.
+- Any other path is picked by tapping through its groups, with the current
+  reading beside each one. A path the server has not seen yet can be typed.
+
+### Changed
+- Units are buttons, and minimum, maximum and decimals have + and − buttons.
+  Minimum and maximum can still be typed. Save and Cancel stay visible while
+  the panel scrolls. Existing widgets keep their settings.
+- A gauge's minimum must be below its maximum before it can be saved.
+
+### Fixed
+- The gauge, meter and switch show "Not configured" when no path is set, even
+  if they still have a label.
+
 ## [1.1.0]
 
 ### Changed
