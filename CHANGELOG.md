@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0]
+
+### Added
+- **Refresh** widget: reloads the whole chartplotter page, for helm touch
+  screens and kiosk displays that have no refresh key. Tap it once to arm it,
+  then tap again within 3 seconds to reload, so a stray touch can't throw away
+  what you were doing on the chart. It needs a chartplotter that supports
+  reloading (Freeboard-SK with plotter-extension `ui.reload` support); on one
+  that doesn't, it says "Not supported by this plotter" and the other widgets
+  work as before.
+
 ## [1.2.0]
 
 ### Added
