@@ -15,14 +15,18 @@ the plugin id `signalk-instrument-widgets`:
 - `apiVersion: "1"`.
 - `requires: ["widgets", "panels.iframe", "signalk.stream"]` — hosts lacking
   any of these must not offer the extension.
-- `optional: ["signalk.put"]` — the switch widget degrades to display-only
-  on hosts without PUT relay.
-- Four widgets, all `type: "iframe"`, all naming `configPanel:
-  "instrument-config"`, all `lifecycle: "whileEnabled"`:
+- `optional: ["signalk.put", "ui.reload"]` — the switch widget degrades to
+  display-only on hosts without PUT relay; the refresh widget shows "Not
+  supported by this plotter" on hosts without `ui.reload`. Neither is in
+  `requires`, so such a host still offers the other widgets.
+- Five widgets, all `type: "iframe"`, all `lifecycle: "whileEnabled"`. All
+  but `refresh` name `configPanel: "instrument-config"`:
   - `gauge` — size `1x1`
   - `meter` — size `2x1`
   - `switch` — size `1x1`
   - `display` — size `1x1`
+  - `refresh` — size `1x1`, no `configPanel` (nothing to configure; press
+    and hold gets the host's remove dialog)
 - One panel: `instrument-config`, `type: "iframe"`, `lifecycle: "onOpen"`.
 - All asset URLs are server-relative under
   `/plotterext/signalk-instrument-widgets/` (hosts resolve them against the
@@ -64,6 +68,19 @@ Per widget:
   optional larger bottom label. A blank label renders nothing (the value
   re-centers). Example: top "Speed over ground", bottom "SOG", value in the
   middle. Label text is HTML-escaped before rendering.
+
+- **Refresh**: reloads the host's whole page with `client.reload({ hard:
+  true })` (capability `ui.reload`). Two-tap confirmation
+  (`src/web/confirm-tap.mjs`): the first tap arms it ("Tap again to reload",
+  highlighted) for 3 s; a second tap in that window reloads; a second touch
+  under 300 ms after arming is a bounce and is ignored; after 3 s it disarms.
+  Taps use a monotonic clock (`performance.now()`), and a negative elapsed
+  time counts as disarmed, so a wall-clock step cannot freeze the widget.
+  A tap that was a long press does nothing, and taps are ignored while a
+  reload is in progress. A refused call shows "Could not reload" for 3 s
+  (the reason goes to the console).
+  On a host without `ui.reload` it shows "Not supported by this plotter" and
+  ignores taps. It reads no state and subscribes to no path.
 
 ## 3. Configuration panel
 
@@ -191,8 +208,12 @@ Playback/demo servers rarely have writable switch paths, so by default
 `node --test` must cover at minimum:
 
 - Path browsing and stepping helpers (`src/web/picker.mjs`).
+- Refresh two-tap confirmation (`src/web/confirm-tap.mjs`): arm, confirm
+  inside the window (inclusive at its edge), re-arm after it, ignore a
+  bounce, start over after a confirm, re-arm on a time earlier than the
+  arming tap.
 - Provider registration: type `plotterExtensions`; manifest shape (api
-  version, required capabilities, three iframe widgets with valid sizes and
+  version, required and optional capabilities, five iframe widgets with valid sizes and
   config panel references, asset URL prefix); single-resource get;
   rejection of unknown ids and of set/delete.
 - Demo switch: PUT handler registration, initial delta emission, toggle

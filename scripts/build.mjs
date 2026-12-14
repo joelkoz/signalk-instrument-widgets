@@ -10,7 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pub = join(root, 'public')
 mkdirSync(join(pub, 'js'), { recursive: true })
 
-const entries = ['gauge', 'meter', 'switch', 'display', 'config']
+const entries = ['gauge', 'meter', 'switch', 'display', 'refresh', 'config']
 
 await build({
   entryPoints: entries.map((name) => join(root, 'src/web', `${name}.js`)),
@@ -51,6 +51,7 @@ writeFileSync(
   join(pub, 'display.html'),
   page('display', 'widget', 'Display Value')
 )
+writeFileSync(join(pub, 'refresh.html'), page('refresh', 'widget', 'Refresh'))
 writeFileSync(
   join(pub, 'config.html'),
   page('config', 'panel', 'Instrument Setup')
@@ -65,7 +66,7 @@ writeFileSync(
 <body class="panel">
 <div id="root">
 <h2>Instrument Widgets</h2>
-<p class="status">This package provides gauge, meter, switch and display
+<p class="status">This package provides gauge, meter, switch, display and refresh
 widgets for chartplotters that support the Signal K
 <code>plotterExtensions</code> resource type (e.g. Freeboard-SK). There is
 nothing to configure here: in your chartplotter, press and hold an empty

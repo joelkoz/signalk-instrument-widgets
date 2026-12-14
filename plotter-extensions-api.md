@@ -589,7 +589,7 @@ adversarial boundary**:
   — wire format documentation plus host/extension endpoints with a
   conformance test suite.
 - **Extensions**: [`signalk-instrument-widgets`](https://github.com/joelkoz/signalk-instrument-widgets)
-  — gauge, meter, switch and display-value widgets with a
+  — gauge, meter, switch, display-value and refresh widgets with a
   shared unit-aware configuration panel — and
   [`signalk-poi-search`](https://github.com/joelkoz/signalk-poi-search) — a
   toolbar button + keepAlive search panel + results widget exercising

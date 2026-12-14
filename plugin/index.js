@@ -28,11 +28,11 @@ function buildManifest() {
   return {
     name: 'Instrument Widgets',
     description:
-      'Single-value instrument widgets: gauge, percent meter and switch.',
+      'Single-value instrument widgets: gauge, percent meter, switch and display, plus a refresh button.',
     version: pkg.version,
     apiVersion: '1',
     requires: ['widgets', 'panels.iframe', 'signalk.stream'],
-    optional: ['signalk.put'],
+    optional: ['signalk.put', 'ui.reload'],
     widgets: [
       {
         id: 'gauge',
@@ -68,6 +68,15 @@ function buildManifest() {
         url: `${ASSET_BASE}/display.html`,
         size: '1x1',
         configPanel: 'instrument-config',
+        lifecycle: 'whileEnabled'
+      },
+      {
+        // Nothing to configure: press and hold gets the host's remove dialog.
+        id: 'refresh',
+        title: 'Refresh',
+        type: 'iframe',
+        url: `${ASSET_BASE}/refresh.html`,
+        size: '1x1',
         lifecycle: 'whileEnabled'
       }
     ],

@@ -23,7 +23,7 @@ export function formatValue(value, decimals = 1) {
 
 const LONG_PRESS_MS = 1500
 
-function installLongPress(client) {
+export function installLongPress(client) {
   let timer = null
   let fired = false
   const start = () => {

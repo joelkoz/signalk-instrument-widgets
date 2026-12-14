@@ -9,6 +9,11 @@ that supports Signal K plotter extensions (such as Freeboard-SK).
 - **Display Value** — a clean text readout: a small label on top, the live
   value large in the middle, and an abbreviation below — e.g. "Speed over
   ground" / value / "SOG".
+- **Refresh** — reloads the whole chartplotter page, for touch screens and
+  kiosk displays that have no refresh key. Tap it once, then tap again within
+  3 seconds to reload, so a stray touch can't throw away what you were doing.
+  It needs a chartplotter that supports reloading; on one that doesn't, it
+  says so. It has nothing to set up: press and hold it only to remove it.
 
 ## Using the widgets
 
