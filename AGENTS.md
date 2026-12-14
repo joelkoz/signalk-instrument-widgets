@@ -5,10 +5,12 @@ Before changing or debugging this repository, read:
 1. `README.md` — end-user documentation: what the widgets do and how users
    configure them. Keep it user-facing; developer material belongs here and
    in `REQUIREMENTS.md`.
-2. `plotter-extensions-api.md` — the Plotter Extensions API specification
-   (draft). This repository hosts the spec document until it is submitted
-   upstream to `SignalK/signalk-server` (`docs/develop/rest-api/proposed/`).
-   Keep it in sync with implemented behavior.
+2. The [Plotter Extensions API specification](https://github.com/SignalK/freeboard-sk/blob/master/docs/api/plotter-extensions-api.md),
+   maintained in the Freeboard-SK repository (`docs/api/`), together with its
+   [guide for extension authors](https://github.com/SignalK/freeboard-sk/blob/master/docs/api/plotter_extension_provider_plugins.md).
+   This repository keeps no copy: read the spec there, and propose any change
+   to the API there. Its durable public home will be the proposed-API docs in
+   `SignalK/signalk-server` (`docs/develop/rest-api/proposed/`).
 3. `REQUIREMENTS.md` — the authoritative implementation spec for this
    plugin: manifest contract, widget behavior, state schema, serving rules,
    test plan.
@@ -16,8 +18,8 @@ Before changing or debugging this repository, read:
 ## What this plugin is
 
 The first reference extension for the Signal K **plotter extension**
-mechanism (the `plotterExtensions` resource type — see
-`plotter-extensions-api.md` in this repository).
+mechanism (the `plotterExtensions` resource type — see the specification
+linked above).
 It exists both as a useful end-user feature (single-value instrument
 widgets for chartplotters) and as the example future extension authors will
 copy. Code clarity matters more than cleverness here.
