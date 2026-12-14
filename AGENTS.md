@@ -88,7 +88,9 @@ the built-in demo switch path covers the switch widget anywhere.
 - **Widgets are guests on someone else's chart.** They must render
   responsively inside whatever frame size the host provides, keep a
   translucent-dark visual treatment that works over light and dark charts,
-  and never navigate, open windows, or block the UI thread.
+  and never navigate, open windows, or block the UI thread. The one
+  exception is the Refresh widget, which asks the host to reload its page
+  (`ui.reload`), and only after the user confirms with a second tap.
 - **Interaction model:** glanceable display + one tap action at most
   (switch toggle). Anything richer belongs in the configuration panel. The
   press-and-hold gesture is detected inside the widget (hosts cannot see

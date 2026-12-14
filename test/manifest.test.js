@@ -33,16 +33,23 @@ test('registers a read-only plotterExtensions provider with a valid manifest', a
   assert.strictEqual(manifest.apiVersion, '1')
   assert.ok(manifest.requires.includes('widgets'))
   assert.ok(manifest.requires.includes('signalk.stream'))
-  assert.strictEqual(manifest.widgets.length, 4)
+  assert.ok(manifest.optional.includes('ui.reload'))
+  assert.ok(!manifest.requires.includes('ui.reload'))
+  assert.strictEqual(manifest.widgets.length, 5)
   assert.deepStrictEqual(
     manifest.widgets.map((w) => w.id),
-    ['gauge', 'meter', 'switch', 'display']
+    ['gauge', 'meter', 'switch', 'display', 'refresh']
   )
   for (const widget of manifest.widgets) {
     assert.match(widget.size, /^[12]x[12]$/)
     assert.strictEqual(widget.type, 'iframe')
     assert.ok(widget.url.startsWith('/plotterext/signalk-instrument-widgets/'))
-    assert.strictEqual(widget.configPanel, 'instrument-config')
+    // The refresh widget has nothing to configure.
+    if (widget.id === 'refresh') {
+      assert.strictEqual(widget.configPanel, undefined)
+    } else {
+      assert.strictEqual(widget.configPanel, 'instrument-config')
+    }
   }
   assert.strictEqual(manifest.panels[0].id, 'instrument-config')
 
