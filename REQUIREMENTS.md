@@ -1,10 +1,10 @@
 # Requirements: signalk-instrument-widgets
 
 The authoritative implementation spec for this plugin. It assumes the
-Signal K plotter extension specification (`plotter-extensions-api.md` in
-this repository, destined for `SignalK/signalk-server`
-`docs/develop/rest-api/proposed/`) and the `signalk-plotterext-bus` wire
-protocol as context.
+Signal K [Plotter Extensions API specification](https://github.com/SignalK/freeboard-sk/blob/master/docs/api/plotter-extensions-api.md)
+(maintained in the Freeboard-SK repository, destined for
+`SignalK/signalk-server` `docs/develop/rest-api/proposed/`) and the
+`signalk-plotterext-bus` wire protocol as context.
 
 ## 1. Manifest contract
 
